@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Learn Cyber Security - CyberShield</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="icon" href="assets/images/logo.png" type="image/x-icon">
+</head>
+<body>
+    <header class="navbar">
+        <div class="container">
+            <a href="index.html" class="navbar-brand">
+                <img src="assets/images/logo.png" alt="CyberShield Logo" class="navbar-logo">
+                CyberShield
+            </a>
+            <button class="navbar-toggler" aria-label="Toggle navigation">
+                <span class="icon-toggle"></span>
+            </button>
+            <nav class="navbar-nav">
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="learn.html" class="active">Learn</a></li>
+                    <li><a href="quiz.html">Quiz</a></li>
+                    <li><a href="resources.html">Resources</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+                
+            </nav>
+        </div>
+    </header>
+
+    <main class="section-padding">
+        <div class="container">
+            <h1>Cyber Security Learning Modules</h1>
+            <p class="description">Browse our comprehensive modules to enhance your cyber awareness. Use the search bar to find specific topics.</p>
+
+            <div class="search-bar">
+                <input type="text" id="moduleSearch" placeholder="Search for modules..." aria-label="Search learning modules">
+                <button class="btn btn-icon" aria-label="Search">🔍</button>
+            </div>
+
+            <div class="module-grid" id="moduleGrid">
+                <!-- Modules will be dynamically loaded here by learn.js -->
+                <p id="no-results" class="text-center" style="display: none;">No modules found matching your search. Please try a different keyword.</p>
+            </div>
+        </div>
+
+        <!-- Module Detail Modal -->
+        <div id="moduleModal" class="modal">
+            <div class="modal-content">
+                <span class="close-button" aria-label="Close module details">&times;</span>
+                <center>              
+                <h2 id="modalTitle"></h2>
+                <img id="modalImage" src="" class="modal-image">
+                </center>
+                <p id="modalDescription"></p>
+                <div id="modalContent"></div>
+                <div class="modal-footer"> 
+                <a id="modalQuizLink" href="quiz.html" class="btn btn-primary" style="display: none;">Take Quiz for this Module</a>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; <span id="current-year-learn"></span> CyberShield. All rights reserved.</p>
+            <div class="social-links">
+                <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/data.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/learn.js"></script>
+    <script src="https://kit.fontawesome.com/your-font-awesome-kit-id.js" crossorigin="anonymous"></script>
+    <script>
+        document.getElementById('current-year-learn').textContent = new Date().getFullYear();
+    </script>
+</body>
+</html>

@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CyberShield - Your Cyber Awareness Hub</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="icon" href="assets/images/logo.png" type="image/x-icon">
+</head>
+<body>
+    <header class="navbar">
+        <div class="container">
+            <a href="index.html" class="navbar-brand">
+                <img src="assets/images/logo.png" alt="CyberShield Logo" class="navbar-logo">
+                CyberShield
+            </a>
+            <button class="navbar-toggler" aria-label="Toggle navigation">
+                <span class="icon-toggle"></span>
+            </button>
+            <nav class="navbar-nav">
+                <ul>
+                    <li><a href="index.html" class="active">Home</a></li>
+                    <li><a href="learn.html">Learn</a></li>
+                    <li><a href="quiz.html">Quiz</a></li>
+                    <li><a href="resources.html">Resources</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero-section">
+            <div class="container">
+                <h1>Protect Your Digital Life with CyberShield</h1>
+                <p>Empowering you with knowledge to navigate the digital world safely.</p>
+                <div class="hero-buttons">
+                    <a href="learn.html" class="btn btn-primary">Start Learning</a>
+                    <a href="quiz.html" class="btn btn-secondary">Test Your Knowledge</a>
+                </div>
+            </div>
+        </section>
+
+        <section class="features-section section-padding">
+            <div class="container">
+                <h2>Why CyberShield?</h2>
+                <div class="feature-grid">
+                    <div class="feature-card">
+                        <h3>Interactive Learning</h3>
+                        <p>Engaging modules covering essential cyber security topics.</p>
+                    </div>
+                    <div class="feature-card">
+                        <h3>Knowledge Quizzes</h3>
+                        <p>Test your understanding and reinforce what you've learned.</p>
+                    </div>
+                    <div class="feature-card">
+                        <h3>Curated Resources</h3>
+                        <p>Access to trusted external articles, tools, and best practices.</p>
+                    </div>
+                    <div class="feature-card">
+                        <h3>Stay Updated</h3>
+                        <p>Keep abreast of the latest cyber threats and defense strategies.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="call-to-action section-dark">
+            <div class="container">
+                <h2>Ready to boost your cyber resilience?</h2>
+                <p>Join thousands who are already securing their digital presence.</p>
+                <a href="learn.html" class="btn btn-tertiary">Explore Modules Now</a>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; <span id="current-year"></span> CyberShield. All rights reserved.</p>
+            <div class="social-links">
+                <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+    <!-- Font Awesome for social icons, if installed. Otherwise remove or replace -->
+    <script src="https://kit.fontawesome.com/your-font-awesome-kit-id.js" crossorigin="anonymous"></script> 
+    <script>
+        document.getElementById('current-year').textContent = new Date().getFullYear();
+    </script>
+</body>
+</html>
