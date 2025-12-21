@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hostel Management System</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+     <link rel="stylesheet" href="style.css">
+
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <h1><i class="fas fa-building logo"></i> Hostel Management System</h1>
+                <div class="current-date" id="current-date"></div>
+            </div>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="nav-tabs">
+            <div class="tab active" data-tab="dashboard">
+                <i class="fas fa-tachometer-alt"></i> Dashboard
+            </div>
+            <div class="tab" data-tab="students">
+                <i class="fas fa-users"></i> Student Records
+            </div>
+            <div class="tab" data-tab="rooms">
+                <i class="fas fa-bed"></i> Room Allocation
+            </div>
+            <div class="tab" data-tab="complaints">
+                <i class="fas fa-exclamation-circle"></i> Complaints
+            </div>
+            <div class="tab" data-tab="availability">
+                <i class="fas fa-clipboard-list"></i> Hostel Availability
+            </div>
+        </div>
+
+    
+        <div id="dashboard" class="tab-content active">
+            <h2 class="section-title"><i class="fas fa-tachometer-alt"></i> Dashboard Overview</h2>
+            
+            <div class="dashboard-stats">
+                <div class="stat-card">
+                    <i class="fas fa-users fa-2x" style="color: #3498db;"></i>
+                    <div class="stat-number" id="total-students">0</div>
+                    <div class="stat-label">Total Students</div>
+                </div>
+                <div class="stat-card">
+                    <i class="fas fa-bed fa-2x" style="color: #2ecc71;"></i>
+                    <div class="stat-number" id="available-rooms">0</div>
+                    <div class="stat-label">Available Rooms</div>
+                </div>
+                <div class="stat-card">
+                    <i class="fas fa-exclamation-circle fa-2x" style="color: #e74c3c;"></i>
+                    <div class="stat-number" id="pending-complaints">0</div>
+                    <div class="stat-label">Pending Complaints</div>
+                </div>
+                <div class="stat-card">
+                    <i class="fas fa-clipboard-check fa-2x" style="color: #9b59b6;"></i>
+                    <div class="stat-number" id="occupancy-rate">0%</div>
+                    <div class="stat-label">Occupancy Rate</div>
+                </div>
+            </div>
+
+            <h3 class="section-title"><i class="fas fa-history"></i> Recent Activity</h3>
+            <div class="cards-container" id="recent-activity">
+                
+            </div>
+        </div>
+
+    
+        <div id="students" class="tab-content">
+            <h2 class="section-title"><i class="fas fa-users"></i> Student Records Management</h2>
+            
+            <form id="student-form">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="student-name"><i class="fas fa-user"></i> Student Name</label>
+                        <input type="text" id="student-name" placeholder="Enter student name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="student-id"><i class="fas fa-id-card"></i> Student ID</label>
+                        <input type="text" id="student-id" placeholder="Enter student ID" required>
+                    </div>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="student-email"><i class="fas fa-envelope"></i> Email Address</label>
+                        <input type="email" id="student-email" placeholder="Enter email address" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="student-phone"><i class="fas fa-phone"></i> Phone Number</label>
+                        <input type="tel" id="student-phone" placeholder="Enter phone number" required>
+                    </div>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="student-room"><i class="fas fa-bed"></i> Assigned Room</label>
+                        <select id="student-room" required>
+                            <option value="">Select a room</option>
+                        
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="student-course"><i class="fas fa-graduation-cap"></i> Course</label>
+                        <input type="text" id="student-course" placeholder="Enter course name" required>
+                    </div>
+                </div>
+                
+                <button type="submit" class="btn btn-success"><i class="fas fa-plus-circle"></i> Add Student Record</button>
+                <button type="button" id="clear-student-form" class="btn"><i class="fas fa-redo"></i> Clear Form</button>
+            </form>
+            
+            <div class="search-box">
+                <i class="fas fa-search"></i>
+                <input type="text" id="student-search" placeholder="Search students by name, ID, or room...">
+            </div>
+            
+            <div class="cards-container" id="student-list">
+            
+            </div>
+        </div>
+
+
+        <div id="rooms" class="tab-content">
+            <h2 class="section-title"><i class="fas fa-bed"></i> Room Allocation</h2>
+            
+            <form id="room-form">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="room-number"><i class="fas fa-door-open"></i> Room Number</label>
+                        <input type="text" id="room-number" placeholder="Enter room number (e.g., A101)" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="room-type"><i class="fas fa-home"></i> Room Type</label>
+                        <select id="room-type" required>
+                            <option value="">Select room type</option>
+                            <option value="Single">Single</option>
+                            <option value="Double">Double</option>
+                            <option value="Triple">Triple</option>
+                            <option value="Quad">Quad</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="room-capacity"><i class="fas fa-user-friends"></i> Capacity</label>
+                        <input type="number" id="room-capacity" placeholder="Maximum occupants" min="1" max="6" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="room-floor"><i class="fas fa-layer-group"></i> Floor</label>
+                        <select id="room-floor" required>
+                            <option value="">Select floor</option>
+                            <option value="Ground">Ground Floor</option>
+                            <option value="1st">1st Floor</option>
+                            <option value="2nd">2nd Floor</option>
+                            <option value="3rd">3rd Floor</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <button type="submit" class="btn btn-success"><i class="fas fa-plus-circle"></i> Add Room</button>
+                <button type="button" id="clear-room-form" class="btn"><i class="fas fa-redo"></i> Clear Form</button>
+            </form>
+            
+            <div class="search-box">
+                <i class="fas fa-search"></i>
+                <input type="text" id="room-search" placeholder="Search rooms by number, type, or status...">
+            </div>
+            
+            <div class="cards-container" id="room-list">
+            
+            </div>
+        </div>
+
+
+        <div id="complaints" class="tab-content">
+            <h2 class="section-title"><i class="fas fa-exclamation-circle"></i> Complaint Management</h2>
+            
+            <form id="complaint-form">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="complaint-student"><i class="fas fa-user"></i> Student Name</label>
+                        <select id="complaint-student" required>
+                            <option value="">Select a student</option>
+                    
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="complaint-room"><i class="fas fa-bed"></i> Room Number</label>
+                        <select id="complaint-room" required>
+                            <option value="">Select a room</option>
+                        
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="complaint-type"><i class="fas fa-tools"></i> Complaint Type</label>
+                        <select id="complaint-type" required>
+                            <option value="">Select complaint type</option>
+                            <option value="Electrical">Electrical</option>
+                            <option value="Plumbing">Plumbing</option>
+                            <option value="Furniture">Furniture</option>
+                            <option value="Cleaning">Cleaning</option>
+                            <option value="Internet">Internet</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="complaint-priority"><i class="fas fa-flag"></i> Priority</label>
+                        <select id="complaint-priority" required>
+                            <option value="">Select priority</option>
+                            <option value="Low">Low</option>
+                            <option value="Medium">Medium</option>
+                            <option value="High">High</option>
+                            <option value="Emergency">Emergency</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="complaint-description"><i class="fas fa-comment-alt"></i> Description</label>
+                        <textarea id="complaint-description" rows="4" placeholder="Describe the issue in detail..." required></textarea>
+                    </div>
+                </div>
+                
+                <button type="submit" class="btn btn-success"><i class="fas fa-plus-circle"></i> Submit Complaint</button>
+                <button type="button" id="clear-complaint-form" class="btn"><i class="fas fa-redo"></i> Clear Form</button>
+            </form>
+            
+            <div class="search-box">
+                <i class="fas fa-search"></i>
+                <input type="text" id="complaint-search" placeholder="Search complaints by type, student, or status...">
+            </div>
+            
+            <div class="cards-container" id="complaint-list">
+            
+            </div>
+        </div>
+
+
+        <div id="availability" class="tab-content">
+            <h2 class="section-title"><i class="fas fa-clipboard-list"></i> Hostel Availability</h2>
+            
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="filter-floor"><i class="fas fa-layer-group"></i> Filter by Floor</label>
+                    <select id="filter-floor">
+                        <option value="all">All Floors</option>
+                        <option value="Ground">Ground Floor</option>
+                        <option value="1st">1st Floor</option>
+                        <option value="2nd">2nd Floor</option>
+                        <option value="3rd">3rd Floor</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="filter-type"><i class="fas fa-home"></i> Filter by Room Type</label>
+                    <select id="filter-type">
+                        <option value="all">All Types</option>
+                        <option value="Single">Single</option>
+                        <option value="Double">Double</option>
+                        <option value="Triple">Triple</option>
+                        <option value="Quad">Quad</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="filter-status"><i class="fas fa-info-circle"></i> Filter by Status</label>
+                    <select id="filter-status">
+                        <option value="all">All Status</option>
+                        <option value="Available">Available</option>
+                        <option value="Occupied">Occupied</option>
+                        <option value="Maintenance">Maintenance</option>
+                    </select>
+                </div>
+            </div>
+            
+            <div class="cards-container" id="availability-list">
+            
+            </div>
+        </div>
+    </div>
+
+    <div id="notification" class="notification">
+        <i class="fas fa-check-circle"></i>
+        <span id="notification-message">Operation completed successfully!</span>
+    </div>
+
+    <footer>
+        <div class="container">
+            <p>Hostel Management System &copy; 2023 | All Rights Reserved</p>
+            <p>Data is stored locally in your browser</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
