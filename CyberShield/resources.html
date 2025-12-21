@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cyber Security Resources - CyberShield</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="icon" href="assets/images/logo.png" type="image/x-icon">
+</head>
+<body>
+    <header class="navbar">
+        <div class="container">
+            <a href="index.html" class="navbar-brand">
+                <img src="assets/images/logo.png" alt="CyberShield Logo" class="navbar-logo">
+                CyberShield
+            </a>
+            <button class="navbar-toggler" aria-label="Toggle navigation">
+                <span class="icon-toggle"></span>
+            </button>
+            <nav class="navbar-nav">
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="learn.html">Learn</a></li>
+                    <li><a href="quiz.html">Quiz</a></li>
+                    <li><a href="resources.html" class="active">Resources</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+                
+            </nav>
+        </div>
+    </header>
+
+    <main class="section-padding">
+        <div class="container">
+            <h1>External Cyber Security Resources</h1>
+            <p class="description">Explore these trusted external resources to deepen your understanding and stay informed about cyber security best practices.</p>
+
+            <div class="resources-grid">
+                <div class="resource-card">
+                    <h3>CISA Cybersecurity Advisories</h3>
+                    <p>Official alerts and information from the Cybersecurity and Infrastructure Security Agency (CISA).</p>
+                    <a href="https://www.cisa.gov/news-events/cybersecurity-advisories" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">Visit CISA</a>
+                </div>
+                <div class="resource-card">
+                    <h3>NIST Cybersecurity Framework</h3>
+                    <p>Guidelines and standards from the National Institute of Standards and Technology for improving critical infrastructure cybersecurity.</p>
+                    <a href="https://www.nist.gov/cyberframework" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">Explore NIST</a>
+                </div>
+                <div class="resource-card">
+                    <h3>KrebsOnSecurity Blog</h3>
+                    <p>Independent investigative journalism on cybercrime and computer security from Brian Krebs.</p>
+                    <a href="https://krebsonsecurity.com/" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">Read Krebs</a>
+                </div>
+                <div class="resource-card">
+                    <h3>OWASP Top 10 Web Application Security Risks</h3>
+                    <p>A standard awareness document for developers and web application security professionals.</p>
+                    <a href="https://owasp.org/www-project-top-ten/" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">View OWASP</a>
+                </div>
+                <div class="resource-card">
+                    <h3>Security Awareness Training Blog</h3>
+                    <p>Tips and articles on security awareness, phishing, and general cyber safety from KnowBe4.</p>
+                    <a href="https://www.knowbe4.com/blog" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">Visit KnowBe4 Blog</a>
+                </div>
+                <div class="resource-card">
+                    <h3>Mozilla Firefox Privacy & Security Blog</h3>
+                    <p>Latest news and updates on web privacy, security features, and online safety from Mozilla.</p>
+                    <a href="https://hacks.mozilla.org/category/security-privacy/" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">Read Mozilla Blog</a>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; <span id="current-year-res"></span> CyberShield. All rights reserved.</p>
+            <div class="social-links">
+                <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+    <script src="https://kit.fontawesome.com/your-font-awesome-kit-id.js" crossorigin="anonymous"></script>
+    <script>
+        document.getElementById('current-year-res').textContent = new Date().getFullYear();
+    </script>
+</body>
+</html>

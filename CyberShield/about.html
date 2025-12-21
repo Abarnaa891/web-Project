@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About CyberShield</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="icon" href="assets/images/logo.png" type="image/x-icon">
+</head>
+<body>
+    <header class="navbar">
+        <div class="container">
+            <a href="index.html" class="navbar-brand">
+                <img src="assets/images/logo.png" alt="CyberShield Logo" class="navbar-logo">
+                CyberShield
+            </a>
+            <button class="navbar-toggler" aria-label="Toggle navigation">
+                <span class="icon-toggle"></span>
+            </button>
+            <nav class="navbar-nav">
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="learn.html">Learn</a></li>
+                    <li><a href="quiz.html">Quiz</a></li>
+                    <li><a href="resources.html">Resources</a></li>
+                    <li><a href="about.html" class="active">About</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                
+                </ul>
+                
+            </nav>
+        </div>
+    </header>
+
+    <main class="section-padding">
+        <div class="container">
+            <h1>About CyberShield</h1>
+            <p>Welcome to CyberShield, your dedicated platform for enhancing cyber awareness and ensuring digital safety. In today's interconnected world, understanding cyber threats and how to defend against them is more crucial than ever.</p>
+            <p>Our mission is to empower individuals and organizations with the knowledge and tools needed to navigate the digital landscape securely. We believe that a well-informed user is the first and best line of defense against cyber attacks.</p>
+
+            <h2>Our Vision</h2>
+            <p>To create a safer digital environment for everyone by providing accessible, engaging, and up-to-date cyber security education.</p>
+
+            <h2>What We Offer</h2>
+            <ul>
+                <li><strong>Comprehensive Learning Modules:</strong> Dive into essential topics like phishing, malware, strong passwords, data privacy, and more.</li>
+                <li><strong>Interactive Quizzes:</strong> Test your understanding and solidify your learning with fun, challenging quizzes.</li>
+                <li><strong>Curated Resources:</strong> Access a hand-picked collection of external links to reputable organizations, blogs, and tools for advanced learning.</li>
+                <li><strong>Responsive and User-Friendly Design:</strong> Learn anytime, anywhere, on any device.</li>
+            </ul>
+
+            <h2>Our Team</h2>
+            <p>CyberShield is developed by passionate individuals dedicated to cyber security education. We continuously strive to update our content with the latest threats and best practices to keep you equipped.</p>
+
+            <p>Thank you for choosing CyberShield as your partner in cyber safety. Together, we can build a more secure digital future.</p>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; <span id="current-year-about"></span> CyberShield. All rights reserved.</p>
+            <div class="social-links">
+                <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+    <script src="https://kit.fontawesome.com/your-font-awesome-kit-id.js" crossorigin="anonymous"></script>
+    <script>
+        document.getElementById('current-year-about').textContent = new Date().getFullYear();
+    </script>
+</body>
+</html>

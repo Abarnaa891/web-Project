@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cyber Security Quizzes - CyberShield</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="icon" href="assets/images/logo.png" type="image/x-icon">
+</head>
+<body>
+    <header class="navbar">
+        <div class="container">
+            <a href="index.html" class="navbar-brand">
+                <img src="assets/images/logo.png" alt="CyberShield Logo" class="navbar-logo">
+                CyberShield
+            </a>
+            <button class="navbar-toggler" aria-label="Toggle navigation">
+                <span class="icon-toggle"></span>
+            </button>
+            <nav class="navbar-nav">
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="learn.html">Learn</a></li>
+                    <li><a href="quiz.html" class="active">Quiz</a></li>
+                    <li><a href="resources.html">Resources</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+                
+            </nav>
+        </div>
+    </header>
+
+    <main class="section-padding">
+        <div class="container">
+            <h1>Test Your CyberShield Knowledge</h1>
+            <p class="description">Choose a quiz below to test your understanding of cyber security topics.</p>
+
+            <div class="quiz-selection-grid" id="quizSelectionGrid">
+                <!-- Quiz selection cards will be dynamically loaded here by quiz.js -->
+            </div>
+
+            <div id="quizContainer" class="quiz-container" style="display: none;">
+                <h2 id="currentQuizTitle"></h2>
+                <div id="questionDisplay">
+                    <!-- Current question and options will be displayed here -->
+                </div>
+                <div class="quiz-navigation">
+                    <button id="prevBtn" class="btn btn-secondary" style="display: none;">Previous</button>
+                    <button id="nextBtn" class="btn btn-primary">Next</button>
+                    <button id="submitBtn" class="btn btn-success" style="display: none;">Submit Quiz</button>
+                </div>
+            </div>
+
+            <div id="quizResults" class="quiz-results" style="display: none;">
+                <h2>Quiz Results</h2>
+                <p>You scored: <span id="scoreDisplay"></span> out of <span id="totalQuestionsDisplay"></span></p>
+                <p id="resultsMessage"></p>
+                <button class="btn btn-primary" onclick="location.reload()">Take Another Quiz</button>
+                <button class="btn btn-secondary" id="reviewAnswersBtn" style="display: none;">Review Answers</button>
+                <div id="answersReview" style="display: none;">
+                    <!-- Detailed answer review will go here -->
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; <span id="current-year-quiz"></span> CyberShield. All rights reserved.</p>
+            <div class="social-links">
+                <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                <a href="#" aria="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/data.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/quiz.js"></script>
+    <script src="https://kit.fontawesome.com/your-font-awesome-kit-id.js" crossorigin="anonymous"></script>
+    <script>
+        document.getElementById('current-year-quiz').textContent = new Date().getFullYear();
+    </script>
+</body>
+</html>
